@@ -15,6 +15,8 @@ internal sealed class EventLabel(ITranslationHelper i18n, EventSources sources)
     private const int Padding = 16;
 
     private Event? current;
+    private SpriteFont eventFont = null!;
+    private SpriteFont modFont = null!;
     private string eventName = "";
     private string modName = "";
     private Color modColor;
@@ -31,6 +33,9 @@ internal sealed class EventLabel(ITranslationHelper i18n, EventSources sources)
             current = ev;
             eventName = TitleOf(ev, mod, config.EventTitle);
             modName = mod?.Manifest.Name ?? "Stardew Valley";
+            bool modHeading = config.ModNameStyle == TextStyle.Heading || (eventName == "" && config.ModNameStyle == TextStyle.Auto);
+            eventFont = config.EventTitleStyle == TextStyle.Normal ? Game1.smallFont : Game1.dialogueFont;
+            modFont = modHeading ? Game1.dialogueFont : Game1.smallFont;
             modColor = MenuColor(hueShift: mod == null ? 120 : 240);
             seconds = 0;
         }
@@ -42,15 +47,15 @@ internal sealed class EventLabel(ITranslationHelper i18n, EventSources sources)
 
     public void Draw(SpriteBatch b, float opacity)
     {
-        Vector2 eventSize = Game1.smallFont.MeasureString(eventName);
-        Vector2 modSize = Game1.smallFont.MeasureString(modName);
+        Vector2 eventSize = eventFont.MeasureString(eventName);
+        Vector2 modSize = modFont.MeasureString(modName);
         int width = (int)Math.Max(eventSize.X, modSize.X) + Padding * 2;
         int height = (int)(eventSize.Y + modSize.Y) + Padding * 2 - 4;
         Vector2 text = new(Margin + Padding);
 
         IClickableMenu.drawTextureBox(b, Game1.menuTexture, new Rectangle(0, 256, 60, 60), Margin, Margin, width, height, Color.White * opacity, drawShadow: false);
-        Utility.drawTextWithShadow(b, eventName, Game1.smallFont, text, Game1.textColor * opacity, shadowIntensity: opacity);
-        Utility.drawTextWithShadow(b, modName, Game1.smallFont, text + new Vector2(0, eventSize.Y), modColor * opacity, shadowIntensity: opacity);
+        Utility.drawTextWithShadow(b, eventName, eventFont, text, Game1.textColor * opacity, shadowIntensity: opacity);
+        Utility.drawTextWithShadow(b, modName, modFont, text + new Vector2(0, eventSize.Y), modColor * opacity, shadowIntensity: opacity);
     }
 
     public float Opacity(ModConfig config) =>

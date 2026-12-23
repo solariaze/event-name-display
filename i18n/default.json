@@ -8,6 +8,14 @@
   "config.event-title.original": "Original",
   "config.event-title.hidden": "Hidden",
 
+  "config.event-title-style.name": "Event title style",
+  "config.event-title-style.description": "Heading is as big as an item's name, Normal as its description.",
+  "config.mod-name-style.name": "Mod name style",
+  "config.mod-name-style.description": "Heading is as big as an item's name, Normal as its description. Auto uses Heading only when there's no event title.",
+  "config.style.auto": "Auto",
+  "config.style.heading": "Heading",
+  "config.style.normal": "Normal",
+
   "config.enable": "Enable",
   "config.length": "Length in seconds",
   "config.fade-in": "Fade in",
