@@ -1,0 +1,17 @@
+# Build output
+bin/
+obj/
+*.dll
+*.pdb
+
+# Release zips
+*.zip
+
+# Player settings
+config.json
+
+# Editors and tools
+.vs/
+.vscode/
+.idea/
+*.user

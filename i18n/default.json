@@ -1,0 +1,17 @@
+{
+  "event.wedding": "Wedding",
+  "event.unnamed": "Unnamed event",
+
+  "config.event-title.name": "Event title",
+  "config.event-title.description": "Readable cleans up the title and hides it if it's only numbers. Original leaves the title as it is. Hidden shows only the mod name.",
+  "config.event-title.readable": "Readable",
+  "config.event-title.original": "Original",
+  "config.event-title.hidden": "Hidden",
+
+  "config.enable": "Enable",
+  "config.length": "Length in seconds",
+  "config.fade-in": "Fade in",
+  "config.fade-out": "Fade out",
+  "config.fade-out.description": "Turn this off to keep the label up for the whole event.",
+  "config.fade-out.wait": "Seconds before fading out"
+}
