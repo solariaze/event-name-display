@@ -1,9 +1,11 @@
 {
   "event.wedding": "Wedding",
   "event.unnamed": "Unnamed event",
+  "title.hearts": "{{name}}'s {{hearts}}-heart event",
+  "title.number": "Event {{id}}",
 
   "config.event-title.name": "Event title",
-  "config.event-title.description": "Readable cleans up the title and hides it if it's only numbers. Original leaves the title as it is. Hidden shows only the mod name.",
+  "config.event-title.description": "Readable cleans up the title, or shows the hearts or villagers if it's only numbers. Original leaves the title as it is. Hidden shows only the mod name.",
   "config.event-title.readable": "Readable",
   "config.event-title.original": "Original",
   "config.event-title.hidden": "Hidden",

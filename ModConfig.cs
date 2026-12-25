@@ -2,7 +2,7 @@ namespace EventNameDisplay;
 
 internal enum TitleStyle
 {
-    /// <summary>Cleaned up, and hidden if it's only numbers.</summary>
+    /// <summary>Cleaned up, or the hearts or villagers if it's only numbers.</summary>
     Readable,
 
     /// <summary>The event ID as the mod wrote it.</summary>

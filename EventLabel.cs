@@ -64,8 +64,7 @@ internal sealed class EventLabel(ITranslationHelper i18n, EventSources sources)
     /// <summary>"Author.Mod_WoodsGatherParty" becomes "Woods Gather Party".</summary>
     public static string Tidy(string id, string? modId)
     {
-        if (modId != null)
-            id = id.Replace(modId, " ", StringComparison.OrdinalIgnoreCase);
+        id = modId != null ? id.Replace(modId, " ", StringComparison.OrdinalIgnoreCase) : Regex.Replace(id, @"^\w+\.[^_\s]+_", "");
 
         // split at symbols, capitals and numbers
         id = Regex.Replace(id, @"[^\p{L}\p{M}\p{N}]+|(?<=\p{Ll})(?=\p{Lu})|(?<=\p{Lu})(?=\p{Lu}\p{Ll})|(?<=\p{Ll}{2})(?=\p{N})|(?<=\p{N})(?=\p{Lu}?\p{Ll}{2})", " ").Trim();
@@ -78,9 +77,18 @@ internal sealed class EventLabel(ITranslationHelper i18n, EventSources sources)
         { isFestival: true } => ev.FestivalName,
         { isWedding: true } => i18n.Get("event.wedding"),
         { id: null or "" or EventIds.Unknown } => i18n.Get("event.unnamed"),
-        _ when style == TitleStyle.Original => ev.id,
-        _ => Tidy(ev.id, mod?.Manifest.UniqueID)
+        _ => SceneOf(ev, mod).MakeTitle(style, i18n)
     };
+
+    /// <summary>The event as its location has it, or with no conditions if it came from somewhere else.</summary>
+    private static Scene SceneOf(Event ev, IModInfo? mod)
+    {
+        Game1.currentLocation.TryGetLocationEvents(out _, out Dictionary<string, string> events);
+
+        // keys without a slash are parts of other events
+        string? key = events.Keys.FirstOrDefault(key => key.Contains('/') && EventSources.IdOf(key) == ev.id);
+        return key != null ? new Scene(key, events[key], mod) : new Scene(ev.id, string.Join('/', ev.eventCommands), mod);
+    }
 
     /// <summary>The menu's orange with its hue shifted, so it matches recolor mods.</summary>
     private static Color MenuColor(int hueShift)
