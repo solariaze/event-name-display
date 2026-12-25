@@ -12,15 +12,14 @@ internal enum TitleStyle
     Hidden
 }
 
-/// <summary>Auto is a heading only when there's no event title.</summary>
-internal enum TextStyle { Auto, Heading, Normal }
+internal enum TextStyle { Heading, Normal }
 
 internal sealed class ModConfig
 {
     public TitleStyle EventTitle { get; set; } = TitleStyle.Readable;
 
     public TextStyle EventTitleStyle { get; set; } = TextStyle.Heading;
-    public TextStyle ModNameStyle { get; set; } = TextStyle.Auto;
+    public TextStyle ModNameStyle { get; set; } = TextStyle.Normal;
 
     public bool FadeIn { get; set; } = true;
     public float FadeInSeconds { get; set; } = 0.5f;

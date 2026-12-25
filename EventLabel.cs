@@ -33,9 +33,8 @@ internal sealed class EventLabel(ITranslationHelper i18n, EventSources sources)
             current = ev;
             eventName = TitleOf(ev, mod, config.EventTitle);
             modName = mod?.Manifest.Name ?? "Stardew Valley";
-            bool modHeading = config.ModNameStyle == TextStyle.Heading || (eventName == "" && config.ModNameStyle == TextStyle.Auto);
             eventFont = config.EventTitleStyle == TextStyle.Normal ? Game1.smallFont : Game1.dialogueFont;
-            modFont = modHeading ? Game1.dialogueFont : Game1.smallFont;
+            modFont = config.ModNameStyle == TextStyle.Normal ? Game1.smallFont : Game1.dialogueFont;
             modColor = MenuColor(hueShift: mod == null ? 120 : 240);
             seconds = 0;
         }

@@ -43,10 +43,10 @@ internal sealed class ModEntry : Mod
             Text("config.event-title.name"), Text("config.event-title.description"),
             Enum.GetNames<TitleStyle>(), value => Helper.Translation.Get($"config.event-title.{value}"));
         menu.AddTextOption(ModManifest, () => config.EventTitleStyle.ToString(), value => config.EventTitleStyle = Enum.Parse<TextStyle>(value),
-            Text("config.event-title-style.name"), Text("config.event-title-style.description"),
-            new[] { nameof(TextStyle.Heading), nameof(TextStyle.Normal) }, value => Helper.Translation.Get($"config.style.{value}"));
+            Text("config.event-title-style.name"), Text("config.style.description"),
+            Enum.GetNames<TextStyle>(), value => Helper.Translation.Get($"config.style.{value}"));
         menu.AddTextOption(ModManifest, () => config.ModNameStyle.ToString(), value => config.ModNameStyle = Enum.Parse<TextStyle>(value),
-            Text("config.mod-name-style.name"), Text("config.mod-name-style.description"),
+            Text("config.mod-name-style.name"), Text("config.style.description"),
             Enum.GetNames<TextStyle>(), value => Helper.Translation.Get($"config.style.{value}"));
 
         AddFade("config.fade-in", () => config.FadeIn, value => config.FadeIn = value,
