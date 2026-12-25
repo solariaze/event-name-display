@@ -1,7 +1,7 @@
 {
   "Name": "Event Name Display",
   "Author": "Solariaze",
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "Description": "Shows the name of each event and the mod it came from.",
   "UniqueID": "Solariaze.EventNameDisplay",
   "EntryDll": "EventNameDisplay.dll",
