@@ -32,7 +32,7 @@ internal sealed class EventLabel(ITranslationHelper i18n, EventSources sources)
             IModInfo? mod = sources.Find(ev);
             current = ev;
             eventName = TitleOf(ev, mod, config.EventTitle);
-            modName = mod?.Manifest.Name ?? "Stardew Valley";
+            modName = NameOf(mod);
             eventFont = config.EventTitleStyle == TextStyle.Normal ? Game1.smallFont : Game1.dialogueFont;
             modFont = config.ModNameStyle == TextStyle.Normal ? Game1.smallFont : Game1.dialogueFont;
             modColor = MenuColor(hueShift: mod == null ? 120 : 240);
@@ -68,6 +68,16 @@ internal sealed class EventLabel(ITranslationHelper i18n, EventSources sources)
         // split at symbols, capitals and numbers
         id = Regex.Replace(id, @"[^\p{L}\p{M}\p{N}]+|(?<=\p{Ll})(?=\p{Lu})|(?<=\p{Lu})(?=\p{Lu}\p{Ll})|(?<=\p{Ll}{2})(?=\p{N})|(?<=\p{N})(?=\p{Lu}?\p{Ll}{2})", " ").Trim();
         return id.Any(char.IsLetter) ? CultureInfo.InvariantCulture.TextInfo.ToTitleCase(id) : "";
+    }
+
+    /// <summary>The mod's name, as Mod Name Tooltip has it if that's installed.</summary>
+    public static string NameOf(IModInfo? mod)
+    {
+        const string names = "mushymato.ModNameTooltip/ModNames";
+        string? name = Game1.content.DoesAssetExist<Dictionary<string, string>>(names)
+            ? Game1.content.LoadStringReturnNullIfNotFound($"{names}:{mod?.Manifest.UniqueID ?? "STARDEW_VALLEY"}")
+            : null;
+        return name ?? mod?.Manifest.Name ?? "Stardew Valley";
     }
 
     private string TitleOf(Event ev, IModInfo? mod, TitleStyle style) => ev switch

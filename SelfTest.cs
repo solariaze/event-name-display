@@ -31,7 +31,7 @@ internal static class SelfTest
 
                 // a clean title has nothing left to tidy
                 string title = EventLabel.Tidy(id, mod.Manifest.UniqueID);
-                monitor.Log($"[{mod.Manifest.Name}] {id} = \"{title}\"", title == EventLabel.Tidy(title, null) ? LogLevel.Info : LogLevel.Error);
+                monitor.Log($"[{EventLabel.NameOf(mod)}] {id} = \"{title}\"", title == EventLabel.Tidy(title, null) ? LogLevel.Info : LogLevel.Error);
                 count++;
             }
             return true;
